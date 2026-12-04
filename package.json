@@ -1,0 +1,36 @@
+{
+  "name": "stick-note",
+  "version": "1.0.0",
+  "productName": "Stick Note",
+  "main": "src/main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/storage.test.js",
+    "build:win": "electron-builder --win"
+  },
+  "keywords": [],
+  "author": "StickNote",
+  "license": "ISC",
+  "description": "Always-on-top desktop sticky note",
+  "build": {
+    "appId": "com.sticknote.desktop",
+    "productName": "Stick Note",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "dir"
+      ],
+      "icon": "build/icon.ico"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0"
+  }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>快捷键设置</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <div class="stage">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">全局快捷键设置</div>
+          <button id="closeBtn" class="close-btn" type="button" title="关闭">✕</button>
+        </div>
+
+        <p class="panel-desc">点击下方输入框并按下组合键，即可随时唤起新便签。</p>
+
+        <div
+          id="recorder"
+          class="recorder"
+          tabindex="0"
+          role="button"
+          aria-label="录制全局快捷键"
+        >
+          <span id="shortcutText" class="shortcut-text">Alt+N</span>
+          <span id="recorderHint" class="recorder-hint">点击录制</span>
+        </div>
+
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+
+        <div class="panel-actions">
+          <button id="resetBtn" class="btn btn-secondary" type="button">恢复默认 (Alt+N)</button>
+          <button id="saveBtn" class="btn btn-primary" type="button">保存生效</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="settings.js"></script>
+  </body>
+</html>

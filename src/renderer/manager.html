@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stick Note · 便签管理</title>
+    <link rel="stylesheet" href="manager.css" />
+  </head>
+  <body>
+    <div id="messageContainer" class="ant-message" aria-live="polite"></div>
+
+    <div class="ant-layout">
+      <header class="ant-layout-header">
+        <div class="header-brand">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="3" fill="#1677ff" />
+              <path d="M7 8h10M7 12h10M7 16h6" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-title">Stick Note</span>
+          <span class="ant-tag ant-tag-blue">便签管理</span>
+        </div>
+
+        <div class="header-actions">
+          <button id="openDataBtn" class="ant-btn ant-btn-default" type="button">
+            打开 JSON 目录
+          </button>
+          <button id="shortcutBtn" class="ant-btn ant-btn-default" type="button">
+            快捷键设置
+          </button>
+          <button id="newNoteBtn" class="ant-btn ant-btn-primary" type="button">
+            + 新建便签
+          </button>
+        </div>
+      </header>
+
+      <main class="ant-layout-content">
+        <section class="stats-grid">
+          <div class="ant-card stat-card">
+            <div class="ant-statistic-title">已保存便签</div>
+            <div id="totalCount" class="ant-statistic-value">0</div>
+          </div>
+
+          <div class="ant-card stat-card">
+            <div class="ant-statistic-title">全局唤起快捷键</div>
+            <div class="stat-row">
+              <span id="shortcutTag" class="ant-tag ant-tag-geekblue">Alt+N</span>
+              <button id="editShortcutLink" class="ant-btn-link" type="button">修改</button>
+            </div>
+          </div>
+
+          <div class="ant-card stat-card">
+            <div class="ant-statistic-title">Windows 开机自启动</div>
+            <div class="stat-row">
+              <button
+                id="autoStartSwitch"
+                class="ant-switch"
+                type="button"
+                role="switch"
+                aria-checked="true"
+              >
+                <span class="ant-switch-handle"></span>
+              </button>
+              <span id="autoStartLabel" class="switch-label">已开启</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="ant-card list-card">
+          <div class="list-toolbar">
+            <div class="ant-input-affix-wrapper">
+              <span class="input-prefix" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="7" cy="7" r="4.5" />
+                  <path d="M10.5 10.5L14 14" stroke-linecap="round" />
+                </svg>
+              </span>
+              <input
+                id="searchInput"
+                class="ant-input"
+                type="text"
+                placeholder="搜索已保存的便签内容…"
+              />
+              <button id="clearSearchBtn" class="input-clear" type="button" title="清空">
+                ✕
+              </button>
+            </div>
+
+            <span id="filteredInfo" class="filtered-info">共 0 条</span>
+          </div>
+
+          <div id="notesList" class="notes-list"></div>
+
+          <div id="emptyState" class="ant-empty" hidden>
+            <svg class="ant-empty-img" viewBox="0 0 64 41" fill="none">
+              <ellipse cx="32" cy="33" rx="32" ry="7" fill="#f5f5f5" />
+              <path
+                d="M55 12.76L44.854 1.258C44.367.474 43.656 0 42.907 0H21.093c-.749 0-1.46.474-1.947 1.257L9 12.761V22h46v-9.24z"
+                fill="#fafafa"
+                stroke="#d9d9d9"
+              />
+              <path
+                d="M41.613 15.931c0-1.605.994-2.93 2.227-2.931H55v18.137C55 33.26 53.68 35 52.05 35h-40.1C10.32 35 9 33.259 9 31.137V13h11.16c1.233 0 2.227 1.323 2.227 2.928v.022c0 1.605 1.005 2.901 2.237 2.901h14.752c1.232 0 2.237-1.308 2.237-2.913v-.007z"
+                fill="#ffffff"
+                stroke="#d9d9d9"
+              />
+            </svg>
+            <div id="emptyText" class="ant-empty-description">暂无保存的便签</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="manager.js"></script>
+  </body>
+</html>
